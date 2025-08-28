@@ -1,103 +1,152 @@
-import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import {
+  AlertTriangle,
+  CreditCard,
+  UserPlus,
+  LayoutDashboard,
+  CheckCircle,
+} from "lucide-react";
+import Link from "next/link";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="container mx-auto flex flex-col items-center py-12 px-4 md:px-6">
+      {/* Üst Bilgilendirme Alanı */}
+      <Alert
+        variant="default"
+        className="mb-12 max-w-4xl bg-yellow-50 border-yellow-300"
+      >
+        <AlertTriangle className="h-4 w-4 text-yellow-600" />
+        <AlertTitle className="font-bold text-yellow-800">
+          Bilgilendirme
+        </AlertTitle>
+        <AlertDescription className="text-yellow-700">
+          Bu proje, Next.js, NextAuth, Supabase ve Stripe kullanılarak
+          oluşturulmuş bir öğrenme ve demonstrasyon projesidir. Gerçek bir ödeme
+          alınmaz, tüm süreç test modunda çalışmaktadır.
+        </AlertDescription>
+      </Alert>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      {/* Ana Başlık */}
+      <div className="text-center mb-12">
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tighter">
+          Next.js & Stripe Abonelik Test Projesi
+        </h1>
+        <p className="max-w-2xl mx-auto mt-4 text-gray-500 md:text-xl">
+          Aşağıdaki adımları takip ederek kullanıcı kaydı, abonelik seçimi ve
+          yetkilendirme gibi özellikleri test edebilirsiniz.
+        </p>
+      </div>
+
+      {/* Ana İçerik: Test Kartı ve Adımlar */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 w-full max-w-4xl">
+        {/* SOL TARAF: Stripe Test Kartı Bilgileri */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <CreditCard className="text-blue-500" />
+              Stripe Test Kart Bilgileri
+            </CardTitle>
+            <CardDescription>
+              Ödeme adımında aşağıdaki bilgileri kullanın.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4 text-sm">
+            <div className="flex justify-between items-center p-2 bg-gray-50 rounded-md">
+              <span className="text-gray-600 font-medium">Kart Numarası:</span>
+              <code className="px-2 py-1 bg-gray-200 rounded text-gray-800 font-mono">
+                4242 4242 4242 4242
+              </code>
+            </div>
+            <div className="flex justify-between items-center p-2 bg-gray-50 rounded-md">
+              <span className="text-gray-600 font-medium">
+                Son Kullanma Tarihi:
+              </span>
+              <span className="font-mono">
+                Gelecekteki herhangi bir tarih (örn: 12/34)
+              </span>
+            </div>
+            <div className="flex justify-between items-center p-2 bg-gray-50 rounded-md">
+              <span className="text-gray-600 font-medium">CVV:</span>
+              <span className="font-mono">
+                Rastgele 3 haneli bir sayı (örn: 123)
+              </span>
+            </div>
+            <div className="flex justify-between items-center p-2 bg-gray-50 rounded-md">
+              <span className="text-gray-600 font-medium">Ad Soyad:</span>
+              <span className="font-mono">Herhangi bir isim</span>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* SAĞ TARAF: Test Adımları */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Uygulama Nasıl Test Edilir?</CardTitle>
+            <CardDescription>
+              Abonelik akışını test etmek için bu adımları izleyin.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <ol className="list-decimal list-inside space-y-3">
+              <li className="flex items-start gap-3">
+                <UserPlus className="h-5 w-5 mt-0.5 text-green-600 flex-shrink-0" />
+                <span>
+                  Yeni bir hesap oluşturarak başlayın.{" "}
+                  <Link
+                    href="/register"
+                    className="text-blue-600 hover:underline font-medium"
+                  >
+                    Kayıt ol
+                  </Link>
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <CreditCard className="h-5 w-5 mt-0.5 text-green-600 flex-shrink-0" />
+                <span>
+                  <Link
+                    href="/pricing"
+                    className="text-blue-600 hover:underline font-medium"
+                  >
+                    Fiyatlandırma sayfasını
+                  </Link>{" "}
+                  ziyaret edin ve bir Pro ya da Ultra plan seçin.
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <LayoutDashboard className="h-5 w-5 mt-0.5 text-green-600 flex-shrink-0" />
+                <span>
+                  Stripe ödeme sayfasında test kartı bilgilerini girerek
+                  ödemeyi tamamlayın.
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <CheckCircle className="h-5 w-5 mt-0.5 text-green-600 flex-shrink-0" />
+                <span>
+                  Dashboard'a yönlendirildiğinizde, yeni aboneliğinizin aktif
+                  olduğunu doğrulayın ve yetkinize göre açılan yeni içerik
+                  linklerini (örn: Pro İçerik) Navbar'da kontrol edin.
+                </span>
+              </li>
+            </ol>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Alt Harekete Geçirici Buton */}
+      <div className="mt-12">
+        <Link href="/pricing">
+          <Button size="lg">Hemen Test Etmeye Başla</Button>
+        </Link>
+      </div>
     </div>
   );
 }
