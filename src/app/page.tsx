@@ -131,9 +131,9 @@ export default function HomePage() {
               <li className="flex items-start gap-3">
                 <CheckCircle className="h-5 w-5 mt-0.5 text-green-600 flex-shrink-0" />
                 <span>
-                  Dashboard'a yönlendirildiğinizde, yeni aboneliğinizin aktif
+                  Dashboard&apos;a yönlendirildiğinizde, yeni aboneliğinizin aktif
                   olduğunu doğrulayın ve yetkinize göre açılan yeni içerik
-                  linklerini (örn: Pro İçerik) Navbar'da kontrol edin.
+                  linklerini (örn: Pro İçerik) Navbar&apos;da kontrol edin.
                 </span>
               </li>
             </ol>

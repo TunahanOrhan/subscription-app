@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useSession, signIn, signOut } from "next-auth/react";
+import { useSession, signOut } from "next-auth/react";
 import { Button } from "./ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import {
@@ -14,13 +14,6 @@ import {
 } from "./ui/dropdown-menu";
 import { usePathname } from "next/navigation"; // Aktif yolu almak için import et
 import { useRouter } from "next/navigation"; // Yönlendirme için
-import { Zen_Loop } from "next/font/google";
-
-const zenLoop = Zen_Loop({
-  variable: "--font-zen-loop",
-  subsets: ["latin"],
-  weight: ["400"],
-});
 
 export default function Navbar() {
   const { data: session, status } = useSession();

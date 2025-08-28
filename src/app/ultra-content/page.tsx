@@ -22,7 +22,7 @@ export default async function UltraContentPage() {
   return (
     <div className="p-8">
       <h1 className="text-3xl font-bold text-purple-600">✨ Ultra Seviye İçerik ✨</h1>
-      <p className="mt-4">Harika! Bu sayfayı görüyorsanız, en üst paket olan Ultra'ya sahipsiniz.</p>
+      <p className="mt-4">Harika! Bu sayfayı görüyorsanız, en üst paket olan Ultra&apos;ya sahipsiniz.</p>
       <div className="mt-6 p-6 bg-purple-50 rounded-lg border border-purple-200">
         <h2 className="text-xl font-semibold">Çok Özel Ultra Özelliği</h2>
         <p className="mt-2">Bu alanda sadece Ultra üyelerine özel araçlar ve özellikler yer alacaktır...</p>
